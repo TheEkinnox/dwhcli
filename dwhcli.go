@@ -50,7 +50,6 @@ func sendMessage(endpoint string, message Message) error {
 		return fmt.Errorf("failed to marshal message: %w", err)
 	}
 
-	println("Payload:", string(payload))
 	req, err := http.NewRequest("POST", endpoint, strings.NewReader(string(payload)))
 	if err != nil {
 		return fmt.Errorf("failed to create request: %w", err)
